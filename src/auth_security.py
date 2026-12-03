@@ -7,6 +7,7 @@ and HMAC data integrity verification.
 from __future__ import annotations
 import hashlib
 import hmac
+import os
 import secrets
 from typing import Tuple, List, Union
 
@@ -16,7 +17,10 @@ from .database import DatabaseManager
 # Security parameters
 PBKDF2_ITERATIONS = 100_000
 HASH_ALGORITHM = "sha256"
-INTEGRITY_SECRET = "HOSPITAL_TRIAGE_SECURE_KEY_2026_V1"
+# HMAC key for clinical-record tamper detection. Set TRIAGE_INTEGRITY_SECRET in
+# production; the fallback is a development-only key so local demos and tests
+# keep verifying records stored in SQLite across restarts.
+INTEGRITY_SECRET = os.environ.get("TRIAGE_INTEGRITY_SECRET", "dev-only-insecure-integrity-key")
 
 
 def generate_salt(length_bytes: int = 16) -> str:

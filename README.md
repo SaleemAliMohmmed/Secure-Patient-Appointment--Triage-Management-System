@@ -185,6 +185,8 @@ git push origin --tags
 pip install -r requirements.txt
 ```
 
+> **Production secrets:** set `FLASK_SECRET_KEY` (session signing) and `TRIAGE_INTEGRITY_SECRET` (HMAC key for record tamper detection) as environment variables. Without them the app falls back to development-only defaults, which are fine for local demos but must never be used in production.
+
 ### 2. Launch Web Application Dashboard (Recommended)
 ```bash
 python app.py
